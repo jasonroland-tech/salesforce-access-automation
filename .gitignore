@@ -1,5 +1,7 @@
 # Employee data and exports must never be committed
 *.csv
 *.xlsx
-*.png
 *.jpg
+# Screenshots are ignored by default; only the reviewed, redacted ones in docs/images are allowed
+*.png
+!docs/images/*.png

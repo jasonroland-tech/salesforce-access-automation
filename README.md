@@ -59,6 +59,18 @@ One custom Okta attribute and one group now decide who gets Salesforce. Departme
 - **Trust the data, not the green checkmark.** Workflows reported success even when individual runs failed, so every batch was verified in the results table.
 - **Change one thing at a time when debugging.** A test failure blamed on the new Jira field was really an incomplete test ticket.
 
-Want the details? See [technical notes](docs/technical-notes.md).
+## Screenshots
+
+Redacted before upload: people, emails and some group names are blacked out.
+
+| | |
+| --- | --- |
+| ![Group rule](docs/images/01-group-rule.png) **Group rule:** `salesforceAccess` equals Yes adds users to App - Salesforce | ![Baseline](docs/images/02-group-assignment-baseline.png) **Least privilege baseline:** Minimum Access profile on the group assignment |
+| ![Jira field](docs/images/04-jira-form-salesforce-field.png) **New hire intake:** required Jira field on the onboarding form | ![Helper flow](docs/images/06-helper-flow.png) **Tagging flow:** skip if done, read user, set Salesforce Access = Yes |
+| ![Batch verified](docs/images/08-table-batch1-verified.png) **Batch 1 verified** in the run table before batch 2 ran | ![Final assignments](docs/images/09-final-app-assignments.png) **End state:** 5 group assignments on Salesforce |
+
+More: [blank profile error](docs/images/03-blank-profile-error.png), [Update Semantics: Partial vs Strict](docs/images/05-update-semantics.png), [driver flow](docs/images/07-driver-flow.png), [Create User mapping](docs/images/10-create-user-mapping.png).
+
+Want the details? See [technical notes](docs/technical-notes.md), or the full write up: [design](docs/01-problem-and-design.md), [Okta configuration](docs/02-okta-configuration.md), [pilots](docs/03-validation-and-pilots.md), [migration runbook](docs/04-migration-runbook.md), [Workflows spec](docs/05-helper-flow-spec.md), [new hire integration](docs/06-new-hire-integration-plan.md), [lessons learned](docs/07-lessons-learned.md) and [results](docs/08-results.md).
 
 *No employee data is stored in this repository.*
