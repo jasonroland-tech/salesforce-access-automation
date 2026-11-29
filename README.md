@@ -40,10 +40,33 @@ flowchart LR
 
 ---
 
+## Prerequisites
+
+| Need | Details |
+| --- | --- |
+| Okta | Super Admin or Org Admin, plus Okta Workflows |
+| Salesforce | The existing Okta Salesforce app with provisioning on, and a Salesforce admin as partner |
+| Jira Service Management | Edit rights on the onboarding request form |
+| Plan | A pilot group of one, then five users, before any batch |
+
+## Naming conventions
+
+| Item | Pattern | Example |
+| --- | --- | --- |
+| App access groups | `App - <App>` | `App - Salesforce` |
+| Access attributes | `<app>Access`, values Yes or No | `salesforceAccess` |
+| Workflows | Helper and driver flows named by job | Tag user, Run batch |
+
+---
+
 ## How it works
 
 ### 1. One attribute and one group decide access
 A group rule adds anyone with `salesforceAccess` equal to Yes to **App - Salesforce**.
+
+```text
+user.salesforceAccess == "Yes"
+```
 
 <img src="docs/images/01-group-rule.png" width="850" alt="Okta group rule: salesforceAccess equals Yes">
 
@@ -86,6 +109,19 @@ Salesforce was removed from the old department and division groups one at a time
 | Department and division groups removed from Salesforce | **21**, plus 3 legacy assignments |
 | Salesforce group assignments | Dozens → **5** |
 | New hire setup | One required Yes/No on the Jira request |
+
+---
+
+## Verification checklist
+
+- [x] Attribute and group rule created and tested on one user
+- [x] New accounts default to the Minimum Access profile
+- [x] Jira onboarding field required and flowing to the attribute
+- [x] Pilots of 1 and 5 users passed
+- [x] All 148 users tagged and verified batch by batch
+- [x] No accounts deactivated and no profiles changed
+- [x] Old department and division assignments removed, smallest first
+- [x] Salesforce admin signed off at each stage
 
 ---
 
